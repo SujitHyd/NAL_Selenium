@@ -1,0 +1,21 @@
+package SeleniumSession;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class FrameHandle {
+
+	public static void main(String[] args) throws InterruptedException {
+
+		WebDriver driver = new ChromeDriver();//browser
+		driver.get("http://www.londonfreelance.org/courses/frames/index.html");
+		Thread.sleep(2000);
+		driver.switchTo().frame(2);// Frame starts with index 0 , so put 2 instead of 3
+		//driver.switchTo().frame("main");
+		//driver.switchTo().frame(driver.findElement(By.xpath("//frame[@src='top.html']")));
+		String header = driver.findElement(By.tagName("h2")).getText();
+		System.out.println(header);
+	}
+
+}
